@@ -10,6 +10,7 @@ struct OtageiARApp: App {
 private struct OtageiCameraScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var camera = OtageiCamera()
+    @State private var showingSequence = false
 
     var body: some View {
         ZStack {
@@ -32,12 +33,16 @@ private struct OtageiCameraScreen: View {
         .preferredColorScheme(.dark)
         .onChange(of: scenePhase) { _, phase in camera.setActive(phase == .active) }
         .onDisappear { camera.stop() }
+        .sheet(isPresented: $showingSequence) { MotionSequenceEditor(camera: camera) }
     }
 
     @ViewBuilder private var controls: some View {
         switch camera.phase {
         case .idle:
-            Button("ARを開始", systemImage: "camera") { camera.start() }
+            HStack {
+                Button("ARを開始", systemImage: "camera") { camera.start() }
+                Button("技連", systemImage: "list.bullet") { showingSequence = true }
+            }
         case .preparing:
             ProgressView("カメラを準備中")
         case .findingFloor, .floorAvailable:
@@ -45,12 +50,7 @@ private struct OtageiCameraScreen: View {
                 .disabled(camera.phase != .floorAvailable)
         case .placed:
             HStack {
-                Picker("技", selection: $camera.technique) {
-                    ForEach(OtageiTechnique.allCases) { technique in
-                        Text(technique.title).tag(technique)
-                    }
-                }
-                .pickerStyle(.menu)
+                Button("技連", systemImage: "list.bullet") { showingSequence = true }
                 Button(camera.isPlaying ? "一時停止" : "再生",
                        systemImage: camera.isPlaying ? "pause.fill" : "play.fill") {
                     camera.isPlaying.toggle()
@@ -62,6 +62,9 @@ private struct OtageiCameraScreen: View {
             VStack(spacing: 12) {
                 Text(message)
                 Button("再試行") { camera.start() }
+                if camera.catalog != nil {
+                    Button("技連を編集") { showingSequence = true }
+                }
             }
         }
     }

@@ -2,19 +2,6 @@ import RealityKit
 import UIKit
 import simd
 
-enum OtageiTechnique: String, CaseIterable, Identifiable {
-    case cross, sweep
-
-    var id: Self { self }
-
-    var title: String {
-        switch self {
-        case .cross: "交差"
-        case .sweep: "左右振り"
-        }
-    }
-}
-
 @MainActor
 final class OtageiDancer {
     @MainActor
@@ -79,20 +66,10 @@ final class OtageiDancer {
         right = Arm(side: 1, body: body, color: color)
     }
 
-    func pose(_ technique: OtageiTechnique, at seconds: Double) {
-        let angle = Float(seconds.truncatingRemainder(dividingBy: 2)) * .pi
-        let swing = sin(angle)
-        switch technique {
-        case .cross:
-            let lift = -1.55 - 0.32 * cos(angle * 2)
-            left.pose(lift: lift, outward: -0.26 - 0.63 * swing, bend: -0.66)
-            right.pose(lift: lift - 0.2, outward: 0.26 - 0.63 * swing, bend: -0.44)
-            body.orientation = simd_quatf(angle: 0.24 * swing, axis: [0, 1, 0])
-        case .sweep:
-            left.pose(lift: -1.10 - 0.82 * swing, outward: -0.95, bend: -0.35)
-            right.pose(lift: -1.10 + 0.82 * swing, outward: 0.95, bend: -0.35)
-            body.orientation = simd_quatf(angle: 0.48 * swing, axis: [0, 1, 0])
-        }
+    func pose(_ angles: [Float]) {
+        body.orientation = simd_quatf(angle: angles[0], axis: [0, 1, 0])
+        left.pose(lift: angles[1], outward: angles[2], bend: angles[3])
+        right.pose(lift: angles[4], outward: angles[5], bend: angles[6])
     }
 
     private static func part(size: SIMD3<Float>, color: UIColor) -> ModelEntity {

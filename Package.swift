@@ -2,8 +2,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "OtageiAR",
+    name: "Otagei",
     platforms: [.iOS(.v17)],
-    products: [.library(name: "OtageiARCore", targets: ["OtageiARCore"])],
-    targets: [.target(name: "OtageiARCore")]
+    products: [
+        .library(name: "OtageiARCore", targets: ["OtageiARCore"]),
+        .library(name: "OtageiMotion", targets: ["OtageiMotion"]),
+    ],
+    targets: [
+        .target(name: "OtageiARCore"),
+        .target(name: "OtageiMotion", resources: [.process("Resources")]),
+    ]
 )

@@ -29,13 +29,13 @@
 			dependencies = ();
 			fileSystemSynchronizedGroups = (BA0000000000000000000003);
 			name = OtageiAR;
-			packageProductDependencies = (BA0000000000000000000010);
+			packageProductDependencies = (BA0000000000000000000010, BA0000000000000000000014);
 			productName = OtageiAR;
 			productReference = BA0000000000000000000005;
 			productType = "com.apple.product-type.application";
 		};
 		BA0000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		BA0000000000000000000008 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (BA0000000000000000000011); runOnlyForDeploymentPostprocessing = 0; };
+		BA0000000000000000000008 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (BA0000000000000000000011, BA0000000000000000000015); runOnlyForDeploymentPostprocessing = 0; };
 		BA000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (BA000000000000000000000C, BA000000000000000000000D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		BA000000000000000000000B = {isa = XCConfigurationList; buildConfigurations = (BA0000000000000000000012, BA0000000000000000000013); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		BA000000000000000000000C = {isa = XCBuildConfiguration; buildSettings = {DEBUG_INFORMATION_FORMAT = dwarf; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
@@ -46,6 +46,8 @@
 		BA0000000000000000000011 = {isa = PBXBuildFile; productRef = BA0000000000000000000010; };
 		BA0000000000000000000012 = {isa = XCBuildConfiguration; baseConfigurationReference = BA000000000000000000000E; buildSettings = {}; name = Debug; };
 		BA0000000000000000000013 = {isa = XCBuildConfiguration; baseConfigurationReference = BA000000000000000000000E; buildSettings = {}; name = Release; };
+		BA0000000000000000000014 = {isa = XCSwiftPackageProductDependency; package = BA000000000000000000000F; productName = OtageiMotion; };
+		BA0000000000000000000015 = {isa = PBXBuildFile; productRef = BA0000000000000000000014; };
 	};
 	rootObject = BA0000000000000000000001;
 }
