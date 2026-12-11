@@ -1,0 +1,44 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #ebf7f8;
+  background: #121a21;
+  --panel: #1b2730;
+  --border: #39515d;
+  --accent: #89ebcd;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main { width: min(1340px, calc(100% - 40px)); margin-inline: auto; }
+header { padding-block: 22px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.6rem; letter-spacing: .04em; }
+h2 { font-size: 1.1rem; }
+main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(325px, 1fr); gap: 18px; padding-bottom: 24px; }
+section { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; min-width: 0; }
+.preview { overflow: hidden; align-self: start; }
+canvas { display: block; width: 100%; aspect-ratio: 5/4; }
+.transport, .actions, .section-title { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.transport { padding: 14px; }
+#now { margin-inline-start: auto; }
+.controls { display: grid; gap: 14px; align-content: start; }
+.controls section { padding: 15px; }
+.section-title { justify-content: space-between; }
+button, input { font: inherit; color: inherit; border: 1px solid var(--border); background: #263945; border-radius: 7px; padding: 7px 10px; }
+input { width: 5.5em; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+#play, #play-sequence { background: var(--accent); color: #122522; border-color: transparent; font-weight: 650; }
+ol, ul { margin: 10px 0; padding: 0; list-style: none; }
+li { display: flex; gap: 7px; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding: 9px 0; }
+ol { counter-reset: technique; }
+ol li span::before { counter-increment: technique; content: counter(technique) ". "; color: #9fb9c6; }
+li span { min-width: 4em; }
+li button { font-size: .86rem; }
+#error { color: #ffb4aa; margin-top: 8px; }
+@media (max-width: 760px) {
+  header, main { width: calc(100% - 24px); }
+  main { grid-template-columns: 1fr; gap: 12px; }
+  canvas { aspect-ratio: 4/3; max-height: 60vh; }
+}
