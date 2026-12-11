@@ -41,7 +41,7 @@
 		BA000000000000000000000C = {isa = XCBuildConfiguration; buildSettings = {DEBUG_INFORMATION_FORMAT = dwarf; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
 		BA000000000000000000000D = {isa = XCBuildConfiguration; buildSettings = {DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; }; name = Release; };
 		BA000000000000000000000E = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = OtageiAR.xcconfig; sourceTree = SOURCE_ROOT; };
-		BA000000000000000000000F = {isa = XCLocalSwiftPackageReference; relativePath = "."; };
+		BA000000000000000000000F = {isa = XCLocalSwiftPackageReference; relativePath = ".."; };
 		BA0000000000000000000010 = {isa = XCSwiftPackageProductDependency; package = BA000000000000000000000F; productName = OtageiARCore; };
 		BA0000000000000000000011 = {isa = PBXBuildFile; productRef = BA0000000000000000000010; };
 		BA0000000000000000000012 = {isa = XCBuildConfiguration; baseConfigurationReference = BA000000000000000000000E; buildSettings = {}; name = Debug; };

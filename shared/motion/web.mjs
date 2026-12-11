@@ -1,5 +1,5 @@
 export async function loadCatalog() {
-  const response = await fetch(new URL("../Sources/OtageiMotion/Resources/techniques.json", import.meta.url));
+  const response = await fetch(new URL("./Resources/techniques.json", import.meta.url));
   if (!response.ok) throw new Error("技データを読み込めませんでした。");
   return indexCatalog(await response.json());
 }

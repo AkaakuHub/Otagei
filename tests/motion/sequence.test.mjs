@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { indexCatalog, makeTrack, validateSequence } from "../../Web/motion.mjs";
+import { indexCatalog, makeTrack, validateSequence } from "../../shared/motion/web.mjs";
 
-const data = await readFile(new URL("../../Sources/OtageiMotion/Resources/techniques.json", import.meta.url), "utf8");
+const data = await readFile(new URL("../../shared/motion/Resources/techniques.json", import.meta.url), "utf8");
 const catalog = indexCatalog(JSON.parse(data));
 const radians = degrees => degrees * Math.PI / 180;
 

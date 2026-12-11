@@ -9,7 +9,10 @@ let package = Package(
         .library(name: "OtageiMotion", targets: ["OtageiMotion"]),
     ],
     targets: [
-        .target(name: "OtageiARCore"),
-        .target(name: "OtageiMotion", resources: [.process("Resources")]),
+        .target(name: "OtageiARCore", path: "shared/ar"),
+        .target(
+            name: "OtageiMotion", path: "shared/motion",
+            exclude: ["web.mjs"], resources: [.process("Resources")]
+        ),
     ]
 )

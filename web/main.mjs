@@ -1,4 +1,4 @@
-import { loadCatalog, makeTrack, validateSequence } from "./motion.mjs";
+import { loadCatalog, makeTrack, validateSequence } from "../shared/motion/web.mjs";
 import { renderStage } from "./stage.mjs";
 
 const get = id => document.getElementById(id);

@@ -1,4 +1,5 @@
 import ARKit
+import CoreGraphics
 import simd
 
 public enum ARFloorPlacement {
